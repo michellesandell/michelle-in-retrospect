@@ -8,7 +8,7 @@
 @media(max-width:350px){.hero-copy h1{font-size:32px}.subtitle{font-size:17px}}
 
 /* Phase 3B: one portrait, navigation first, mobile vertical hero. */
-.home-header{justify-content:center}.links h2{font-size:25px}.intro{margin-top:34px}.portrait img{aspect-ratio:573/686;height:auto}.footer .preview{margin-top:12px}.gallery .portrait-gallery img{max-height:380px}
+.links h2{font-size:25px}.intro{margin-top:34px}.portrait img{aspect-ratio:573/686;height:auto}.footer .preview{margin-top:12px}.gallery .portrait-gallery img{max-height:380px}
 @media(max-width:850px){header{padding:8px 14px 12px}header .brand{display:none}nav{margin:0 auto;gap:0 8px}nav a{min-height:44px;padding:7px 2px;text-align:center}.hero{overflow:visible}.hero-art{aspect-ratio:2.15;object-position:right center;width:100%;height:auto}.hero-inner{width:100%;flex-direction:column;gap:12px;padding:0 12px 24px;align-items:center;margin-top:-26px}.portrait{width:clamp(124px,36vw,190px);padding:6px;transform:none}.hero-copy{text-align:center}.hero-copy h1{font-size:clamp(40px,10vw,58px);letter-spacing:-1px}.subtitle{margin:4px 0 0}.hero-copy .rule{margin:13px auto 9px}.hero-copy .dates{margin:0;font-size:13px;line-height:1.55}.intro{margin:24px 8px 28px}.links h2{font-size:23px}}
 @media(max-width:350px){.hero-inner{padding:0 8px 20px}.hero-copy h1{font-size:40px}.links h2{font-size:21px}}
 
@@ -52,5 +52,5 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}heade
   .hero-copy h1{font-size:clamp(32px,3.3vw,46px);letter-spacing:-1px}
 }
 
-/* Interior navigation: quiet asymmetry on desktop; mobile grid unchanged. */
-@media(min-width:851px){.interior-header{justify-content:flex-end}}
+/* Consistent navigation aligned with the content frame on every desktop page. */
+@media(min-width:851px){.home-header,.interior-header{justify-content:flex-start}}
