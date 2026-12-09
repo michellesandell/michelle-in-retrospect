@@ -4,7 +4,7 @@ title = 'Michelle'
 theme = 'vintage-botanical'
 disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
 [params]
-  privatePreview = true
+  privatePreview = false
   description = 'A memorial to Michelle Sandell (née Pumpa), 1956-2025.'
 
 [security]

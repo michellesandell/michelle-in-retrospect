@@ -1,11 +1,13 @@
-name: Hugo Build (Private Validation)
+name: Hugo Build and Deploy
 
 on:
   push:
-    branches: [hugo-development]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+  pages: read
 
 jobs:
   build:
@@ -65,7 +67,7 @@ jobs:
               page.feed(path.read_text(encoding="utf-8"))
               assert page.h1 == 1, f"Incorrect H1 count: {route or '/'}"
               assert page.current == 1, f"Incorrect current navigation: {route or '/'}"
-              assert page.noindex, f"Missing noindex: {route or '/'}"
+              assert not page.noindex, f"Unexpected noindex: {route or '/'}"
               for link in page.links:
                   url = urlsplit(link)
                   if url.scheme or url.netloc or not url.path:
@@ -77,8 +79,37 @@ jobs:
               print(f"PASS /{route}" + ("/" if route else ""))
           assert {p.name for p in (root / "media").iterdir() if p.is_file()} == expected_images, "Unexpected media inventory"
           assert (root / "CNAME").read_text().strip() == "michellesandell.com"
-          assert "Disallow: /" in (root / "robots.txt").read_text()
+          assert "Disallow: /" not in (root / "robots.txt").read_text()
           size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
           assert size < 1_000_000_000, "Site exceeds 1 GB"
           print(f"PASS four approved images, CNAME, robots.txt; generated size: {size} bytes")
           PY
+      - name: Check Pages domain
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Require production domain
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+        run: test "$PAGES_HOST" = "michellesandell.com"
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
