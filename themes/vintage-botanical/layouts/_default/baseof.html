@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ if .IsHome }}Michelle - A Life in Retrospect{{ else }}{{ .Title }} | Michelle{{ end }}</title><meta name="description" content="{{ .Site.Params.description }}">{{ if .Site.Params.privatePreview }}<meta name="robots" content="noindex,nofollow">{{ end }}<link rel="stylesheet" href="/css/memorial.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header{{ if .IsHome }} class="home-header"{{ end }}>{{ if not .IsHome }}<a class="brand" href="/">Michelle</a>{{ end }}<nav aria-label="Main navigation"><a href="/"{{ if eq .RelPermalink "/" }} aria-current="page"{{ end }}>Home</a><a href="/life-history/"{{ if eq .RelPermalink "/life-history/" }} aria-current="page"{{ end }}>Her Life</a><a href="/life-stories/"{{ if eq .RelPermalink "/life-stories/" }} aria-current="page"{{ end }}>Memories</a><a href="/favourites/"{{ if eq .RelPermalink "/favourites/" }} aria-current="page"{{ end }}>Favourites</a><a href="/photo-gallery/"{{ if eq .RelPermalink "/photo-gallery/" }} aria-current="page"{{ end }}>Gallery</a><a href="/michelles-wishes/"{{ if eq .RelPermalink "/michelles-wishes/" }} aria-current="page"{{ end }}>Her Wishes</a></nav></header>
+<main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
+<footer class="botanical-footer" aria-hidden="true"><div class="botanical-ornament botanical-ornament--wide"><span></span></div></footer>
+</body></html>
