@@ -1,0 +1,84 @@
+name: Hugo Build (Private Validation)
+
+on:
+  push:
+    branches: [hugo-development]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Hugo
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 -o hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-amd64.tar.gz
+          echo '841a5462853aefc9942e4de1e8a5d75584b6a5181941e6ad3f1d745190e03cd8  hugo.tar.gz' | sha256sum --check
+          mkdir -p hugo-bin
+          tar -xzf hugo.tar.gz -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Compile website
+        run: |
+          hugo version
+          hugo --printPathWarnings
+      - name: Validate generated files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root = Path("public")
+          routes = ["", "life-history", "life-stories", "favourites", "photo-gallery", "michelles-wishes"]
+          expected_images = {"portrait-mono.webp", "portrait-colour.webp", "orchid-painting.webp", "orchid-wallpaper.webp"}
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.h1 = self.current = 0
+                  self.links = []
+                  self.images = 0
+                  self.noindex = False
+              def handle_starttag(self, tag, attributes):
+                  a = dict(attributes)
+                  self.h1 += tag == "h1"
+                  self.current += a.get("aria-current") == "page"
+                  if tag == "img":
+                      self.images += 1
+                      assert a.get("alt", "").strip(), "Missing image alt"
+                  if tag == "meta" and a.get("name") == "robots":
+                      self.noindex = "noindex" in a.get("content", "")
+                  for key in ("href", "src"):
+                      if a.get(key):
+                          self.links.append(a[key])
+          for route in routes:
+              path = root / route / "index.html"
+              page = Page()
+              page.feed(path.read_text(encoding="utf-8"))
+              assert page.h1 == 1, f"Incorrect H1 count: {route or '/'}"
+              assert page.current == 1, f"Incorrect current navigation: {route or '/'}"
+              assert page.noindex, f"Missing noindex: {route or '/'}"
+              for link in page.links:
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  target = root / unquote(url.path).lstrip("/") if url.path.startswith("/") else path.parent / unquote(url.path)
+                  assert target.is_file() or (target / "index.html").is_file(), f"Broken local link on {route or '/'}"
+              if route == "photo-gallery":
+                  assert page.images == 4, "Unexpected Gallery image count"
+              print(f"PASS /{route}" + ("/" if route else ""))
+          assert {p.name for p in (root / "media").iterdir() if p.is_file()} == expected_images, "Unexpected media inventory"
+          assert (root / "CNAME").read_text().strip() == "michellesandell.com"
+          assert "Disallow: /" in (root / "robots.txt").read_text()
+          size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+          assert size < 1_000_000_000, "Site exceeds 1 GB"
+          print(f"PASS four approved images, CNAME, robots.txt; generated size: {size} bytes")
+          PY
