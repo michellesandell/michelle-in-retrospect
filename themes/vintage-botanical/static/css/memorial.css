@@ -24,3 +24,17 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}heade
 
 /* Phase 3F: homepage as cover; orchid collection on its own page. */
 .orchid-collection{max-width:840px;margin:0 auto}.orchid-collection h2,.orchid-collection>p{text-align:center}.orchid-collection>p{max-width:630px;margin:12px auto 30px;font-size:18px;line-height:1.65}.orchid-collection .gallery{align-items:center}.orchid-collection .gallery figure:first-child{max-width:300px;justify-self:center}@media(max-width:850px){.orchid-collection{padding:0 8px}.orchid-collection>p{font-size:17px}.orchid-collection .gallery figure:first-child{max-width:240px}}
+
+/* Homepage editorial text, following the existing cover. */
+.home-words,.home-remembrance{max-width:680px;margin:38px auto 0;text-align:center}
+.home-words h2,.home-remembrance h2{font-size:clamp(26px,3vw,34px)}
+.home-words .botanical-ornament{margin-top:14px}
+.home-quote{margin:20px 0 0}
+.home-quote blockquote{margin:0;color:var(--accent);font-size:clamp(20px,2.1vw,25px);line-height:1.55;font-style:italic}
+.home-quote blockquote p{margin:0}
+.home-quote figcaption{font:14px/1.5 system-ui,sans-serif;color:var(--ink);margin-top:14px}
+.home-story-link{margin-top:16px;font:15px/1.6 system-ui,sans-serif}
+.home-story-link a{display:inline-block;padding:8px 4px}
+.home-remembrance{border-top:1px solid var(--rule);padding-top:26px;margin-top:25px;margin-bottom:12px}
+.home-remembrance p{font-size:18px;line-height:1.7}
+@media(max-width:850px){.home-words,.home-remembrance{margin-left:auto;margin-right:auto;padding-left:12px;padding-right:12px}.home-words{margin-top:30px}.home-remembrance{margin-top:20px;padding-top:22px}.home-remembrance p{font-size:17px}}
