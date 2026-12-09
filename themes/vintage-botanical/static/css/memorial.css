@@ -43,3 +43,11 @@ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}heade
 .hero-copy h1{font-size:clamp(38px,4.3vw,62px);letter-spacing:-1.5px;line-height:1.12}
 .hero-copy .maiden{font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:5px 0 12px;color:var(--ink)}
 @media(max-width:850px){.hero-copy h1{font-size:clamp(32px,6.7vw,48px);letter-spacing:-.8px}.hero-copy .maiden{font-size:19px;margin:4px 0 9px}}
+
+/* Desktop cover: keep the portrait prominent as the window narrows. */
+@media(min-width:851px){
+  .hero{min-height:clamp(350px,36vw,440px)}
+  .hero-inner{width:72%;gap:clamp(20px,2.2vw,30px);padding-left:clamp(24px,3vw,34px)}
+  .hero-inner .portrait{width:clamp(158px,17.5vw,200px)}
+  .hero-copy h1{font-size:clamp(32px,3.3vw,46px);letter-spacing:-1px}
+}
