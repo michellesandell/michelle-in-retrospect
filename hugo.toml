@@ -1,8 +1,12 @@
 baseURL = 'https://michellesandell.com/'
-languageCode = 'en-AU'
+locale = 'en-AU'
 title = 'Michelle'
 theme = 'vintage-botanical'
 disableKinds = ['taxonomy', 'term', 'RSS', 'sitemap']
 [params]
   privatePreview = true
   description = 'A memorial to Michelle Sandell (née Pumpa), 1956-2025.'
+
+[security]
+  # Only trusted, version-controlled HTML and Markdown page content.
+  allowContent = ['^text/html$', '^text/markdown$']
