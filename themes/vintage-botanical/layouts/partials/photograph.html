@@ -6,9 +6,12 @@
     <img class="photo-colourised" src="{{ .colourised }}" alt="" aria-hidden="true" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
   </label>
   <figcaption>
-    <label class="photo-control" for="colour-{{ .id }}"><span class="photo-show">View in colour</span><span class="photo-hide">View original black and white</span></label>
     <span class="photo-caption">{{ .caption }}</span>
-    <span class="photo-full"><a href="{{ .original }}">Original full-size</a><a href="{{ .colourised }}">Colourised full-size</a></span>
+    {{ with .caption_detail }}<span class="photo-caption-detail">{{ . }}</span>{{ end }}
+    <div class="photo-actions">
+      <label class="photo-control" for="colour-{{ .id }}"><span class="photo-show">View in colour</span><span class="photo-hide">View original</span></label>
+      <span class="photo-full"><a class="photo-full-original" href="{{ .original }}" aria-label="View original full-size photograph">View full-size</a><a class="photo-full-colour" href="{{ .colourised }}" aria-label="View colourised full-size photograph">View full-size</a></span>
+    </div>
   </figcaption>
 </figure>
 {{ else }}
