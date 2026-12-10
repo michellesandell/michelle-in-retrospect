@@ -99,3 +99,26 @@ header nav a{font-size:16px;padding-block:13px}
 @media(max-width:850px){
   header nav a{font-size:16px;padding-block:8px}
 }
+
+/* Historical photographs: shared originals, optional colourised versions. */
+.reading .photo-pair{margin:30px 0 34px}
+.photo-pair{position:relative;min-width:0}
+.photo-pair .photo-toggle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.photo-pair .photo-stage{display:grid;position:relative;background:var(--cream);padding:7px;outline:1px solid var(--rule);cursor:pointer}
+.photo-pair .photo-stage img{grid-area:1/1;width:100%;height:auto;display:block;margin:0;object-fit:contain}
+.photo-pair .photo-colourised{opacity:0;transition:opacity .4s ease}
+.photo-pair .photo-toggle:checked+.photo-stage .photo-colourised{opacity:1}
+@media(hover:hover) and (pointer:fine){.photo-pair .photo-stage:hover .photo-colourised{opacity:1}}
+@media(prefers-reduced-motion:reduce){.photo-pair .photo-colourised{transition:none}}
+.photo-pair figcaption,.gallery .photo-pair figcaption{text-align:center;font:14px/1.55 system-ui,sans-serif;color:var(--ink);padding:10px 0 0}
+.photo-pair .photo-control{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--ornament-leaf);color:var(--accent);cursor:pointer;line-height:1.4}
+.photo-pair .photo-control span{font:inherit;color:inherit}
+.photo-pair .photo-hide{display:none}
+.photo-pair .photo-toggle:checked~figcaption .photo-show{display:none}
+.photo-pair .photo-toggle:checked~figcaption .photo-hide{display:inline}
+.photo-pair .photo-toggle:focus-visible~figcaption .photo-control{outline:3px solid var(--accent);outline-offset:4px}
+.photo-pair .photo-caption{display:block;margin:10px auto 0;max-width:95%;font:inherit}
+.photo-pair .photo-full{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin:4px 0 0;font:13px/1.5 system-ui,sans-serif}
+.photo-pair .photo-full a,.gallery .photo-pair .photo-full a{display:inline-flex;align-items:center;min-height:44px;background:none;outline:0;padding:8px 2px;font:inherit}
+.photo-pair .photo-full a:focus-visible,.gallery .photo-pair .photo-full a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:850px){.photo-pair .photo-stage{padding:6px}.reading .photo-pair{margin:24px 0 28px}}

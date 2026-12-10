@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": "michelle-portrait",
+    "original": "/media/portrait-mono.webp",
+    "colourised": "/media/portrait-colour.webp",
+    "width": 573,
+    "height": 686,
+    "alt": "Black-and-white portrait of Michelle",
+    "caption": "Portrait of Michelle",
+    "portrait": true
+  },
+  {
+    "id": "morris-1955",
+    "original": "/media/1955-morris-original.webp",
+    "colourised": "/media/1955-morris-colourised.webp",
+    "width": 2048,
+    "height": 1363,
+    "alt": "Michelle's parents and older sister beside a Morris Minor and loaded trailer",
+    "caption": "Michelle's parents and older sister, Yvonne, with their Morris Minor and trailer before the family's journey to Western Australia. Believed to have been taken in Wagga Wagga, circa 1955.",
+    "date": "circa 1955",
+    "location": "Possibly Wagga Wagga"
+  },
+  {
+    "id": "orchid-wallpaper",
+    "original": "/media/orchid-wallpaper.webp",
+    "alt": "Original orchid photograph used as desktop wallpaper",
+    "caption": "The Orchid Wallpaper"
+  },
+  {
+    "id": "orchid-painting",
+    "original": "/media/orchid-painting.webp",
+    "alt": "Painting inspired by Michelle’s orchid photograph",
+    "caption": "Orchid painting"
+  }
+]

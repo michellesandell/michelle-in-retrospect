@@ -41,21 +41,36 @@ jobs:
           from urllib.parse import urlsplit, unquote
           root = Path("public")
           routes = ["", "life-history", "life-stories", "favourites", "photo-gallery", "michelles-wishes"]
-          expected_images = {"portrait-mono.webp", "portrait-colour.webp", "orchid-painting.webp", "orchid-wallpaper.webp"}
+          expected_images = {"portrait-mono.webp", "portrait-colour.webp", "orchid-painting.webp", "orchid-wallpaper.webp", "1955-morris-original.webp", "1955-morris-colourised.webp"}
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__()
                   self.h1 = self.current = 0
                   self.links = []
                   self.images = 0
+                  self.pairs = 0
+                  self.toggles = 0
+                  self.figure_count = 0
+                  self.ids = set()
+                  self.labels = []
                   self.noindex = False
               def handle_starttag(self, tag, attributes):
                   a = dict(attributes)
                   self.h1 += tag == "h1"
+                  self.figure_count += tag == "figure"
+                  self.pairs += tag == "figure" and "photo-pair" in a.get("class", "").split()
+                  if a.get("id"):
+                      assert a["id"] not in self.ids, "Duplicate ID"
+                      self.ids.add(a["id"])
+                  if tag == "input" and a.get("type") == "checkbox":
+                      self.toggles += 1
+                      assert a.get("aria-label") and a.get("id"), "Unlabelled photo toggle"
+                  if tag == "label" and a.get("for"):
+                      self.labels.append(a["for"])
                   self.current += a.get("aria-current") == "page"
                   if tag == "img":
                       self.images += 1
-                      assert a.get("alt", "").strip(), "Missing image alt"
+                      assert a.get("alt", "").strip() or (a.get("alt") == "" and a.get("aria-hidden") == "true"), "Missing image alt"
                   if tag == "meta" and a.get("name") == "robots":
                       self.noindex = "noindex" in a.get("content", "")
                   for key in ("href", "src"):
@@ -75,10 +90,18 @@ jobs:
                   target = root / unquote(url.path).lstrip("/") if url.path.startswith("/") else path.parent / unquote(url.path)
                   assert target.is_file() or (target / "index.html").is_file(), f"Broken local link on {route or '/'}"
               if route == "photo-gallery":
-                  assert page.images == 4, "Unexpected Gallery image count"
+                  assert page.images == 6 and page.figure_count == 4 and page.pairs == page.toggles == 2, "Unexpected Gallery photograph inventory"
+              if route == "life-history":
+                  assert page.images == 2 and page.figure_count == page.pairs == page.toggles == 1, "Unexpected Her Life photograph inventory"
+                  html = path.read_text(encoding="utf-8")
+                  assert html.index("A working travelling holiday I was later told.") < html.index("1955-morris-original.webp") < html.index("I was born in Albany Western Australia"), "Incorrect photograph position"
+              assert all(label in page.ids for label in page.labels), "Broken photo label"
               print(f"PASS /{route}" + ("/" if route else ""))
           assert {p.name for p in (root / "media").iterdir() if p.is_file()} == expected_images, "Unexpected media inventory"
-          import json, struct
+          import json, struct, hashlib
+          for filename, digest in [("1955-morris-original.webp", "6e3395d6a683142741130183e335bec4d76dbdd18a5083c4686ad9d3e544d0d5"), ("1955-morris-colourised.webp", "18b2700662faa22511190ff09e20287ba6a1e800ea1a55c5c73e0bb6a4128233")]:
+              assert hashlib.sha256((root / "media" / filename).read_bytes()).hexdigest() == digest, "Photograph checksum mismatch"
+          print("PASS shared photograph catalogue, colour controls, placement and original image checksums")
           for filename, pixels in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
               data = (root / filename).read_bytes()
               assert data[:8] == b"\x89PNG\r\n\x1a\n"
@@ -94,7 +117,7 @@ jobs:
           assert "Disallow: /" not in (root / "robots.txt").read_text()
           size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
           assert size < 1_000_000_000, "Site exceeds 1 GB"
-          print(f"PASS four approved images, CNAME, robots.txt; generated size: {size} bytes")
+          print(f"PASS six approved images, CNAME, robots.txt; generated size: {size} bytes")
           PY
       - name: Check Pages domain
         if: github.ref == 'refs/heads/main'
