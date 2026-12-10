@@ -63,7 +63,7 @@ try {
   await send('Page.enable',{},session);
   for (const [route, width, height] of [
     ['life-history',1280,900],['photo-gallery',1280,900],['favourites',1280,900],
-    ['photo-gallery',390,844]
+    ['photo-gallery',390,844],['photo-gallery',320,667]
   ]) {
     await send('Emulation.setDeviceMetricsOverride', {width,height,deviceScaleFactor:1,mobile:width<600},session);
     await send('Page.navigate',{url:origin+'/'+route+'/'},session);
@@ -86,6 +86,8 @@ try {
     }.toString() + ")()");
     await check("smoke.d.open && document.activeElement===smoke.q('.viewer-close')", 'Open and focus');
     await check("smoke.q('.viewer-download').href===smoke.opener.href", 'Selected download');
+    await check("smoke.q('.viewer-close').textContent.trim()==='×' && smoke.q('.viewer-close').getAttribute('aria-label')==='Close photograph viewer'", 'Accessible close icon');
+    await check("!smoke.toggle || (" + (width>700 ? "Math.abs(smoke.q('.viewer-versions').getBoundingClientRect().top-smoke.q('.viewer-tools').getBoundingClientRect().top)<2" : "smoke.q('.viewer-versions').getBoundingClientRect().bottom<=smoke.q('.viewer-tools').getBoundingClientRect().top") + ")", 'Responsive toolbar layout');
     await evaluate("smoke.q('img').decode()");
     await sleep(100);
     await check("!smoke.q('img').hidden && smoke.q('img').src===smoke.opener.href", 'Selected image');
@@ -109,7 +111,7 @@ try {
       await evaluate("smoke.q('.viewer-prev').click()");
       await check("smoke.q('.viewer-count').textContent==='1 of "+count+"'", 'Previous');
     } else {
-      await check("smoke.q('.viewer-prev').hidden && smoke.q('.viewer-next').hidden", 'Single photo controls');
+      await check("smoke.q('.viewer-prev').hidden && smoke.q('.viewer-next').hidden && smoke.q('.viewer-count').hidden", 'Single photo controls');
     }
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},session);
     await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27},session);

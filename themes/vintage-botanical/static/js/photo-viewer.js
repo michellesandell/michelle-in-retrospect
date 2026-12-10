@@ -71,7 +71,8 @@
     versions.hidden = !entry.colourised;
     originalButton.setAttribute('aria-pressed', String(version === 'original'));
     colourButton.setAttribute('aria-pressed', String(version === 'colourised'));
-    count.textContent = entries.length > 1 ? (index + 1) + ' of ' + entries.length : 'Photograph';
+    count.hidden = entries.length < 2;
+    count.textContent = entries.length > 1 ? (index + 1) + ' of ' + entries.length : '';
     prev.hidden = next.hidden = entries.length < 2;
     prev.disabled = index === 0;
     next.disabled = index === entries.length - 1;

@@ -1,7 +1,7 @@
 <dialog id="photo-viewer" class="photo-viewer" aria-label="Photograph viewer">
   <div class="viewer-top">
     <span class="viewer-count" role="status" aria-live="polite"></span>
-    <button type="button" class="viewer-close" aria-label="Close photograph viewer" autofocus>Close <span aria-hidden="true">×</span></button>
+    <button type="button" class="viewer-close" aria-label="Close photograph viewer" title="Close" autofocus><span aria-hidden="true">×</span></button>
   </div>
   <div class="viewer-main">
     <button type="button" class="viewer-prev" aria-label="Previous photograph"><span aria-hidden="true">‹</span></button>
@@ -13,14 +13,16 @@
     <p class="viewer-detail"></p>
     <p class="viewer-error" role="status" hidden>Unable to load this image. You can still use the download link.</p>
   </div>
-  <div class="viewer-versions" role="group" aria-label="Photograph version" hidden>
-    <button type="button" data-version="original" aria-pressed="true">Original</button>
-    <button type="button" data-version="colourised" aria-pressed="false">Colourised</button>
-  </div>
-  <div class="viewer-tools" role="group" aria-label="Photograph controls">
-    <button type="button" class="viewer-minus" aria-label="Zoom out" disabled>−</button>
-    <button type="button" class="viewer-fit" aria-label="Reset zoom">Fit to screen</button>
-    <button type="button" class="viewer-plus" aria-label="Zoom in">+</button>
-    <a class="viewer-download" download>Download</a>
+  <div class="viewer-toolbar">
+    <div class="viewer-versions" role="group" aria-label="Photograph version" hidden>
+      <button type="button" data-version="original" aria-pressed="true">Original</button>
+      <button type="button" data-version="colourised" aria-pressed="false">Colourised</button>
+    </div>
+    <div class="viewer-tools" role="group" aria-label="Photograph controls">
+      <button type="button" class="viewer-minus" aria-label="Zoom out" disabled>−</button>
+      <button type="button" class="viewer-fit" aria-label="Reset zoom">Fit to screen</button>
+      <button type="button" class="viewer-plus" aria-label="Zoom in">+</button>
+      <a class="viewer-download" download>Download</a>
+    </div>
   </div>
 </dialog>
