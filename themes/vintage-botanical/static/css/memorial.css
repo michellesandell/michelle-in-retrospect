@@ -129,12 +129,12 @@ header nav a{font-size:16px;padding-block:13px}
 html.photo-viewer-open{overflow:hidden}
 .photo-viewer{width:min(1100px,calc(100% - 28px));height:min(900px,calc(100% - 28px));height:min(900px,calc(100dvh - 28px));max-width:none;max-height:none;margin:auto;padding:16px 20px 18px;border:1px solid #788365;border-radius:4px;background:#252c23;color:var(--paper);font:14px/1.5 system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
 .photo-viewer[open]{display:flex;flex-direction:column;gap:10px}
-.photo-viewer::backdrop{background:rgba(26,32,24,.87)}
+.photo-viewer::backdrop{background:rgba(26,32,24,.94)}
 .photo-viewer [hidden]{display:none!important}
 .viewer-top{display:flex;align-items:center;justify-content:space-between;flex:none}
 .photo-viewer button,.viewer-download{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid #8c927f;border-radius:3px;background:transparent;color:var(--paper);font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 .photo-viewer button:disabled{opacity:.45;cursor:default}
-.photo-viewer button:not(:disabled):hover,.viewer-download:hover{background:#414a39}
+.photo-viewer button:not(:disabled):not([aria-pressed=true]):hover,.viewer-download:hover{background:#414a39}
 .photo-viewer button:focus-visible,.photo-viewer a:focus-visible,.viewer-stage:focus-visible{outline:3px solid #f4efdf;outline-offset:2px}
 .viewer-main{display:flex;align-items:center;gap:10px;flex:1 1 0;min-height:140px}
 .viewer-prev,.viewer-next{font-size:30px!important;line-height:1}
@@ -148,7 +148,7 @@ html.photo-viewer-open{overflow:hidden}
 .viewer-detail{font-style:italic;color:#d7d4c8;margin-top:4px!important}
 .viewer-error{color:var(--paper)}
 .viewer-versions,.viewer-tools{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;flex:none}
-.viewer-versions button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.photo-viewer .viewer-versions button[aria-pressed=true],.photo-viewer .viewer-versions button[aria-pressed=true]:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .viewer-fit{min-width:110px!important}
 .viewer-download{margin-left:8px}
 @media(max-width:600px){
@@ -184,4 +184,26 @@ html.photo-viewer-open{overflow:hidden}
   .viewer-tools{gap:4px}
   .photo-viewer .viewer-fit{min-width:98px!important;padding-inline:7px}
   .viewer-download{padding-inline:8px}
+}
+
+/* Joined version and zoom controls; selected state remains legible on hover. */
+.photo-viewer .viewer-close{border-color:transparent}
+.viewer-versions,.viewer-zoom{display:inline-flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;border:1px solid #8c927f;border-radius:3px}
+.photo-viewer .viewer-versions button,.photo-viewer .viewer-zoom button{border:0;border-radius:0;min-height:42px;position:relative}
+.photo-viewer .viewer-versions button:first-child,.photo-viewer .viewer-zoom button:first-child{border-radius:2px 0 0 2px}
+.photo-viewer .viewer-versions button:last-child,.photo-viewer .viewer-zoom button:last-child{border-radius:0 2px 2px 0}
+.photo-viewer .viewer-versions button+button{border-left:1px solid #8c927f}
+.photo-viewer .viewer-versions button:focus-visible,.photo-viewer .viewer-zoom button:focus-visible{z-index:2}
+.photo-viewer .viewer-zoom button{font-variant-numeric:tabular-nums}
+.viewer-download{gap:7px;margin-left:0}
+.viewer-download svg{flex:none}
+.viewer-tools{gap:12px}
+.viewer-detail{margin-top:5px!important}
+@media(max-width:700px){.viewer-tools{gap:8px}}
+@media(max-width:350px){
+  .viewer-tools{gap:5px}
+  .photo-viewer .viewer-zoom button{min-width:40px;padding-inline:7px}
+  .photo-viewer .viewer-zoom .viewer-fit{min-width:98px!important}
+  .viewer-download{gap:5px;padding-inline:7px}
+  .viewer-download svg{width:14px;height:14px}
 }

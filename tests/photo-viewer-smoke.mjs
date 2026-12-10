@@ -95,6 +95,22 @@ try {
     await evaluate("smoke.q('img').decode()");
     await sleep(100);
     await check("!smoke.toggle || (smoke.toggle.checked && smoke.q('.viewer-download').href===smoke.first.querySelector('.photo-full-original').href && smoke.q('[data-version=original]').getAttribute('aria-pressed')==='true')", 'Switch version and preserve inline selection');
+    if (width>700 && await evaluate("Boolean(smoke.toggle)")) {
+      for (const variant of ['original','colourised']) {
+        await evaluate("smoke.q('[data-version="+variant+"]').click()");
+        await evaluate("smoke.q('img').decode()");
+        await sleep(100);
+        const point = await evaluate("(()=>{const r=smoke.q('[data-version="+variant+"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()");
+        await send('Input.dispatchMouseEvent',{type:'mouseMoved',...point},session);
+        await check("smoke.q('[data-version="+variant+"]').matches(':hover')", 'Actual selected button hover');
+        await check("getComputedStyle(smoke.q('[data-version="+variant+"]')).backgroundColor==='rgb(244, 239, 223)' && getComputedStyle(smoke.q('[data-version="+variant+"]')).color==='rgb(52, 66, 44)'", 'Selected hover contrast');
+      }
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:5,y:5},session);
+      await evaluate("smoke.q('[data-version=original]').click()");
+      await evaluate("smoke.q('img').decode()");
+      await sleep(100);
+    }
+    await check("smoke.q('.viewer-download svg') && smoke.q('.viewer-minus').parentElement===smoke.q('.viewer-plus').parentElement", 'Grouped zoom and download icon');
     await evaluate("smoke.q('.viewer-plus').click()");
     await check("smoke.q('.viewer-stage').classList.contains('is-zoomed')", 'Zoom');
     await evaluate("smoke.q('.viewer-fit').click()");
