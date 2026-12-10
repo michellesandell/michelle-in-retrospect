@@ -5,4 +5,5 @@
 <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 <footer class="botanical-footer" aria-hidden="true"><div class="botanical-ornament botanical-ornament--wide"><span></span></div></footer>
 {{ if or (eq .RelPermalink "/life-history/") (eq .RelPermalink "/photo-gallery/") }}<script src="/js/photo-reveal.js" defer></script>{{ end }}
+{{ if or (eq .RelPermalink "/life-history/") (eq .RelPermalink "/photo-gallery/") (eq .RelPermalink "/favourites/") }}{{ partial "photo-viewer.html" . }}<script src="/js/photo-viewer.js" defer></script>{{ end }}
 </body></html>

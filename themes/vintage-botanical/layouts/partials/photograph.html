@@ -1,5 +1,5 @@
 {{ if .colourised }}
-<figure class="photo-pair{{ if .portrait }} portrait-gallery{{ end }}">
+<figure data-photo-id="{{ .id }}" class="photo-pair{{ if .portrait }} portrait-gallery{{ end }}">
   <input type="checkbox" class="photo-toggle" id="colour-{{ .id }}" aria-label="Show colourised version of {{ .alt }}">
   <label class="photo-stage" for="colour-{{ .id }}">
     <img class="photo-original" src="{{ .original }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
@@ -10,10 +10,10 @@
     {{ with .caption_detail }}<span class="photo-caption-detail">{{ . }}</span>{{ end }}
     <div class="photo-actions">
       <label class="photo-control" for="colour-{{ .id }}"><span class="photo-show">View in colour</span><span class="photo-hide">View original</span></label>
-      <span class="photo-full"><a class="photo-full-original" href="{{ .original }}" aria-label="View original full-size photograph">View full-size</a><a class="photo-full-colour" href="{{ .colourised }}" aria-label="View colourised full-size photograph">View full-size</a></span>
+      <span class="photo-full"><a data-photo-open class="photo-full-original" href="{{ .original }}" aria-label="View original full-size photograph">View full-size</a><a data-photo-open class="photo-full-colour" href="{{ .colourised }}" aria-label="View colourised full-size photograph">View full-size</a></span>
     </div>
   </figcaption>
 </figure>
 {{ else }}
-<figure><a href="{{ .original }}"><img src="{{ .original }}" alt="{{ .alt }}" loading="lazy" decoding="async"></a><figcaption>{{ .caption }}</figcaption></figure>
+<figure data-photo-id="{{ .id }}"><a data-photo-open href="{{ .original }}"><img src="{{ .original }}" alt="{{ .alt }}" loading="lazy" decoding="async"></a><figcaption>{{ .caption }}</figcaption></figure>
 {{ end }}

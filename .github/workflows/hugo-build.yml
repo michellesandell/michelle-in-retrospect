@@ -51,6 +51,7 @@ jobs:
                   self.pairs = 0
                   self.toggles = 0
                   self.figure_count = 0
+                  self.viewer_figures = self.viewer_links = self.dialogs = 0
                   self.ids = set()
                   self.labels = []
                   self.noindex = False
@@ -58,6 +59,11 @@ jobs:
                   a = dict(attributes)
                   self.h1 += tag == "h1"
                   self.figure_count += tag == "figure"
+                  self.viewer_figures += tag == "figure" and bool(a.get("data-photo-id"))
+                  if tag == "a" and "data-photo-open" in a:
+                      self.viewer_links += 1
+                      assert a.get("href", "").startswith("/media/") and a["href"].endswith(".webp"), "Unsafe viewer link"
+                  self.dialogs += tag == "dialog" and a.get("id") == "photo-viewer"
                   self.pairs += tag == "figure" and "photo-pair" in a.get("class", "").split()
                   if a.get("id"):
                       assert a["id"] not in self.ids, "Duplicate ID"
@@ -95,6 +101,8 @@ jobs:
                   assert page.images == 2 and page.figure_count == page.pairs == page.toggles == 1, "Unexpected Her Life photograph inventory"
                   html = path.read_text(encoding="utf-8")
                   assert html.index("A working travelling holiday I was later told.") < html.index("1955-morris-original.webp") < html.index("I was born in Albany Western Australia"), "Incorrect photograph position"
+              viewer_expected = {"photo-gallery": (4, 6, 1), "life-history": (1, 2, 1), "favourites": (2, 2, 1)}.get(route, (0, 0, 0))
+              assert (page.viewer_figures, page.viewer_links, page.dialogs) == viewer_expected, f"Unexpected viewer inventory: {route}"
               assert all(label in page.ids for label in page.labels), "Broken photo label"
               print(f"PASS /{route}" + ("/" if route else ""))
           assert {p.name for p in (root / "media").iterdir() if p.is_file()} == expected_images, "Unexpected media inventory"
@@ -119,6 +127,10 @@ jobs:
           assert size < 1_000_000_000, "Site exceeds 1 GB"
           print(f"PASS six approved images, CNAME, robots.txt; generated size: {size} bytes")
           PY
+          node --check public/js/photo-viewer.js
+          node --check public/js/photo-reveal.js
+      - name: Browser smoke test
+        run: python3 tests/photo-viewer-smoke.py
       - name: Check Pages domain
         if: github.ref == 'refs/heads/main'
         id: pages
