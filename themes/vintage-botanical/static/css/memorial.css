@@ -84,3 +84,8 @@ header nav a[aria-current=page]{
   text-decoration-thickness:1px;
   text-underline-offset:6px;
 }
+
+/* Desktop navigation frame follows the menu, with balanced end padding. */
+@media(min-width:851px){
+  header nav{width:fit-content;max-width:100%;padding-inline:16px}
+}
