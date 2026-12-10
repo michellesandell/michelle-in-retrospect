@@ -4,4 +4,5 @@
 <header{{ if .IsHome }} class="home-header"{{ else }} class="interior-header"{{ end }}><nav aria-label="Main navigation"><a href="/"{{ if eq .RelPermalink "/" }} aria-current="page"{{ end }}>Home</a><a href="/life-history/"{{ if eq .RelPermalink "/life-history/" }} aria-current="page"{{ end }}>Her Life</a><a href="/life-stories/"{{ if eq .RelPermalink "/life-stories/" }} aria-current="page"{{ end }}>Memories</a><a href="/favourites/"{{ if eq .RelPermalink "/favourites/" }} aria-current="page"{{ end }}>Favourites</a><a href="/photo-gallery/"{{ if eq .RelPermalink "/photo-gallery/" }} aria-current="page"{{ end }}>Gallery</a><a href="/michelles-wishes/"{{ if eq .RelPermalink "/michelles-wishes/" }} aria-current="page"{{ end }}>Her Wishes</a></nav></header>
 <main id="main" tabindex="-1">{{ block "main" . }}{{ end }}</main>
 <footer class="botanical-footer" aria-hidden="true"><div class="botanical-ornament botanical-ornament--wide"><span></span></div></footer>
+{{ if or (eq .RelPermalink "/life-history/") (eq .RelPermalink "/photo-gallery/") }}<script src="/js/photo-reveal.js" defer></script>{{ end }}
 </body></html>
