@@ -130,7 +130,7 @@ jobs:
           node --check public/js/photo-viewer.js
           node --check public/js/photo-reveal.js
       - name: Browser smoke test
-        run: python3 tests/photo-viewer-smoke.py
+        run: node tests/photo-viewer-smoke.mjs
       - name: Check Pages domain
         if: github.ref == 'refs/heads/main'
         id: pages
