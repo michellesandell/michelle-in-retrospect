@@ -108,7 +108,6 @@ header nav a{font-size:16px;padding-block:13px}
 .photo-pair .photo-stage img{grid-area:1/1;width:100%;height:auto;display:block;margin:0;object-fit:contain}
 .photo-pair .photo-colourised{opacity:0;transition:opacity .4s ease}
 .photo-pair .photo-toggle:checked+.photo-stage .photo-colourised{opacity:1}
-.photo-pair.photo-preview .photo-colourised{opacity:1}
 @media(prefers-reduced-motion:reduce){.photo-pair .photo-colourised{transition:none}}
 .photo-pair figcaption,.gallery .photo-pair figcaption{text-align:center;font:14px/1.55 system-ui,sans-serif;color:var(--ink);padding:10px 0 0}
 .photo-pair .photo-caption,.gallery .photo-pair .photo-caption{display:block;margin:0 auto;max-width:95%;font:inherit}

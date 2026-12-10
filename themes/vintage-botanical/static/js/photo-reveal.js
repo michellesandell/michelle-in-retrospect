@@ -1,16 +1,21 @@
-/* Hover is a temporary preview. A deliberate selection always wins. */
+/* Keep preview, displayed version and native toggle in sync. */
 const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
 document.querySelectorAll('.photo-pair').forEach((figure) => {
   const toggle = figure.querySelector('.photo-toggle');
   const stage = figure.querySelector('.photo-stage');
-  const clearPreview = () => figure.classList.remove('photo-preview');
+  let preview = false;
+  const endPreview = () => {
+    if (preview) toggle.checked = false;
+    preview = false;
+  };
   stage.addEventListener('pointerenter', (event) => {
     if (hoverCapable.matches && event.pointerType !== 'touch' && !toggle.checked) {
-      figure.classList.add('photo-preview');
+      preview = true;
+      toggle.checked = true;
     }
   });
-  stage.addEventListener('pointerleave', clearPreview);
-  stage.addEventListener('pointercancel', clearPreview);
-  toggle.addEventListener('change', clearPreview);
-  hoverCapable.addEventListener('change', clearPreview);
+  stage.addEventListener('pointerleave', endPreview);
+  stage.addEventListener('pointercancel', endPreview);
+  toggle.addEventListener('change', () => { preview = false; });
+  hoverCapable.addEventListener('change', endPreview);
 });
