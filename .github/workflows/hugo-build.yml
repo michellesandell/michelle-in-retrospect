@@ -78,6 +78,18 @@ jobs:
                   assert page.images == 4, "Unexpected Gallery image count"
               print(f"PASS /{route}" + ("/" if route else ""))
           assert {p.name for p in (root / "media").iterdir() if p.is_file()} == expected_images, "Unexpected media inventory"
+          import json, struct
+          for filename, pixels in [("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)]:
+              data = (root / filename).read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n"
+              assert struct.unpack(">II", data[16:24]) == (pixels, pixels), filename
+          ico = (root / "favicon.ico").read_bytes()
+          assert struct.unpack("<HHH", ico[:6]) == (0, 1, 3)
+          assert "<svg" in (root / "favicon.svg").read_text()
+          manifest = json.loads((root / "site.webmanifest").read_text())
+          for icon in manifest["icons"]:
+              assert (root / icon["src"].lstrip("/")).is_file()
+          print("PASS browser favicon, Apple touch icon, Android icons and manifest")
           assert (root / "CNAME").read_text().strip() == "michellesandell.com"
           assert "Disallow: /" not in (root / "robots.txt").read_text()
           size = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
