@@ -207,3 +207,18 @@ html.photo-viewer-open{overflow:hidden}
   .viewer-download{gap:5px;padding-inline:7px}
   .viewer-download svg{width:14px;height:14px}
 }
+
+/* Interior pages: compact memoir-style headings and natural tracking. */
+.pagehead h1{letter-spacing:normal}
+.pagehead p{margin-top:6px}
+.pagehead .botanical-ornament{margin-top:12px}
+.reading .byline{margin-bottom:20px}
+@media(min-width:851px){
+  .interior-header{padding-bottom:7px}
+  .pagehead{margin-bottom:20px}
+}
+@media(max-width:850px){
+  .interior-header{padding-bottom:8px}
+  .pagehead{margin-bottom:20px}
+  .reading>h2:first-child{margin-top:8px}
+}

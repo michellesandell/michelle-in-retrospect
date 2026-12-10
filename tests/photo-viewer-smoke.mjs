@@ -61,6 +61,33 @@ try {
   const {targetId} = await send('Target.createTarget', {url:'about:blank'});
   ({sessionId:session} = await send('Target.attachToTarget',{targetId,flatten:true}));
   await send('Page.enable',{},session);
+  // Confirm the interior spacing and typography on all routes, leaving the cover untouched.
+  for (const [width,height] of [[1280,900],[390,844],[320,667]]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600},session);
+    for (const route of ['','life-history/','life-stories/','favourites/','photo-gallery/','michelles-wishes/']) {
+      await send('Page.navigate',{url:origin+'/'+route},session);
+      let ready = false;
+      for(let attempt=0;attempt<100;attempt++) {
+        try {ready=await evaluate("location.pathname==="+JSON.stringify('/'+route)+" && document.readyState==='complete'");} catch (_) {}
+        if(ready)break;
+        await sleep(100);
+      }
+      if(!ready)throw Error('Layout page failed to load: '+route);
+      await check("document.documentElement.scrollWidth<=innerWidth+2",'Page horizontal overflow: '+route);
+      if(!route){
+        await check("getComputedStyle(document.querySelector('.hero-copy h1')).letterSpacing!=='normal'",'Cover typography preserved');
+        continue;
+      }
+      await check("getComputedStyle(document.querySelector('.pagehead h1')).letterSpacing==='normal'",'Natural page heading spacing');
+      await check("getComputedStyle(document.querySelector('.pagehead')).marginBottom==='20px' && getComputedStyle(document.querySelector('.pagehead .botanical-ornament')).marginTop==='12px'",'Compact heading margins');
+      await check("getComputedStyle(document.querySelector('.interior-header')).paddingBottom==='"+(width>850?7:8)+"px'",'Compact navigation spacing');
+      if(route==='life-history/'){
+        await check("getComputedStyle(document.querySelector('.reading .byline')).marginBottom==='20px' && getComputedStyle(document.querySelector('.pagehead p')).marginTop==='6px'",'Memoir spacing');
+        await check("getComputedStyle(document.querySelector('.reading')).fontSize==='"+(width>850?20:18)+"px'",'Reading font preserved');
+      }
+    }
+    console.log('PASS interior layout and cover typography: all six pages at '+width+'px');
+  }
   for (const [route, width, height] of [
     ['life-history',1280,900],['photo-gallery',1280,900],['favourites',1280,900],
     ['photo-gallery',390,844],['photo-gallery',320,667]
